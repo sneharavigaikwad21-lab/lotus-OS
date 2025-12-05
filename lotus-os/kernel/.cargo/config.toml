@@ -1,0 +1,10 @@
+[target.i686-unknown-linux-gnu]
+rustflags = [
+    "-C", "target-feature=+sse,+sse2", # Enable SSE to fix core compilation
+    "-C", "relocation-model=static",
+    "-C", "link-arg=-nostdlib",
+    "-C", "link-arg=-static"
+]
+
+[build]
+target = "i686-unknown-linux-gnu"
