@@ -1,0 +1,11 @@
+[target.i686-unknown-linux-gnu]
+rustflags = [
+    "-C", "target-feature=+sse,+sse2",
+    "-C", "relocation-model=static",
+    "-C", "link-arg=-nostdlib",
+    "-C", "link-arg=-nostartfiles", # Crucial: Don't look for Scrt1.o, etc.
+    "-C", "link-arg=-static"
+]
+
+[build]
+target = "i686-unknown-linux-gnu"
